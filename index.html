@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алекс с любовью</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --bg-light: #fdf2f8;
+    --bg-mid: #fce7f3;
+    --bg-panel: #ffffff;
+    --accent: #ec4899;
+    --accent-glow: #f472b6;
+    --accent-dim: #be185d;
+    --gray: #f9d5e5;
+    --border: #fbcfe8;
+    --text: #4a2c3a;
+    --text-light: #2d1520;
+    --text-dim: #8b6b7a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Raleway', sans-serif;
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fdf2f8 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+h1, h2, h3 { font-family: 'Montserrat', sans-serif; color: var(--text-light); }
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at 20% 30%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(244, 114, 182, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Плавающие лепестки и блёстки */
+.petals-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+.petal {
+    position: absolute;
+    top: -20px;
+    background: radial-gradient(ellipse, rgba(244,114,182,0.7), rgba(236,72,153,0.2));
+    border-radius: 50% 0 50% 50%;
+    animation: fall linear infinite;
+    opacity: 0.6;
+}
+@keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg) translateX(0); }
+    50% { transform: translateY(50vh) rotate(180deg) translateX(40px); }
+    100% { transform: translateY(105vh) rotate(360deg) translateX(-20px); }
+}
+.sparkle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: #ec4899;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #f472b6;
+    animation: twinkleFloat linear infinite;
+    opacity: 0;
+}
+@keyframes twinkleFloat {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    20% { opacity: 0.7; }
+    80% { opacity: 0.5; }
+    100% { transform: translateY(-60px) scale(1.2); opacity: 0; }
+}
+
+.nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 20px rgba(236, 72, 153, 0.08);
+}
+.nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.nav a:hover, .nav a.active {
+    color: var(--accent-dim);
+    background: rgba(236, 72, 153, 0.1);
+}
+.nav a i { font-size: 0.85rem; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+section {
+    padding: 100px 0 80px;
+    position: relative;
+}
+section.first-section {
+    padding-top: 140px;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.section-title h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 15px;
+    color: var(--text-light);
+}
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(to right, var(--accent), var(--accent-glow));
+    border-radius: 2px;
+    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.4);
+}
+.section-subtitle {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 1rem;
+    font-style: italic;
+    margin-bottom: 50px;
+    font-family: 'Playfair Display', serif;
+}
+.section-subtitle.highlight {
+    color: var(--accent-dim);
+    font-weight: 500;
+}
+
+/* ЗВЁЗДНАЯ КАРТА */
+.sky-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    background: radial-gradient(ellipse at center, #2d1520 0%, #1a0d14 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    box-shadow: 0 10px 40px rgba(236, 72, 153, 0.15), inset 0 0 80px rgba(0, 0, 0, 0.3);
+    cursor: crosshair;
+}
+#skyCanvas { display: block; width: 100%; height: 100%; }
+.sky-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f9a8d4;
+    font-size: 0.85rem;
+    background: rgba(26, 13, 20, 0.7);
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(244, 114, 182, 0.4);
+    animation: pulseHint 3s infinite;
+}
+@keyframes pulseHint {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* СЮРПРИЗ */
+.surprise-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--bg-panel);
+    border-radius: 20px;
+    padding: 50px 40px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 40px rgba(236, 72, 153, 0.1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.surprise-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(236, 72, 153, 0.05), transparent 30%);
+    animation: rotate 10s linear infinite;
+    pointer-events: none;
+}
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+.surprise-display {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--text-light);
+    padding: 20px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.surprise-display.fade {
+    opacity: 0;
+    transform: translateY(15px);
+}
+.surprise-btn {
+    padding: 16px 45px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+    color: #fff;
+    border: none;
+    border-radius: 40px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.35);
+    letter-spacing: 0.5px;
+}
+.surprise-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 35px rgba(236, 72, 153, 0.5);
+}
+.surprise-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+.surprise-counter {
+    margin-top: 20px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 2;
+    font-family: 'Montserrat', sans-serif;
+}
+.surprise-counter span {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+.surprise-pashalka {
+    display: none;
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+    text-align: center;
+}
+.surprise-pashalka img {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(236, 72, 153, 0.3);
+    border: 3px solid var(--accent-glow);
+    margin: 15px 0;
+}
+.surprise-pashalka p {
+    font-size: 1.1rem;
+    color: var(--accent-dim);
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ВОЛЕЙБОЛ */
+.volleyball-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-panel);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 40px rgba(236, 72, 153, 0.1);
+    text-align: center;
+}
+.volleyball-field {
+    position: relative;
+    height: 220px;
+    background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%);
+    border-radius: 15px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+}
+.volleyball-net {
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    width: 2px;
+    height: 80%;
+    background: repeating-linear-gradient(to bottom, var(--accent-glow) 0 4px, transparent 4px 8px);
+    transform: translateX(-50%);
+}
+.volleyball-ball {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, var(--accent-glow));
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4), inset -4px -4px 8px rgba(190, 24, 93, 0.3);
+    left: 20%;
+    top: 50%;
+    transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+.volleyball-phrase {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--text-light);
+    padding: 20px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.volleyball-phrase.fade {
+    opacity: 0;
+    transform: translateY(15px);
+}
+.volleyball-serve-btn {
+    padding: 16px 45px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+    color: #fff;
+    border: none;
+    border-radius: 40px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.35);
+    letter-spacing: 0.5px;
+}
+.volleyball-serve-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 35px rgba(236, 72, 153, 0.5);
+}
+.volleyball-serve-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+.volleyball-counter {
+    margin-top: 15px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+}
+.volleyball-counter span {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* ПЛЕЕР */
+.player-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg-panel);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 40px rgba(236, 72, 153, 0.1);
+}
+.player-main {
+    display: flex;
+    gap: 30px;
+    padding: 35px;
+    align-items: center;
+    border-bottom: 1px solid var(--gray);
+}
+.player-cover {
+    width: 160px;
+    height: 160px;
+    border-radius: 15px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 10px 30px rgba(236, 72, 153, 0.25), 0 0 0 2px var(--accent-glow);
+    position: relative;
+}
+.player-cover img { width: 100%; height: 100%; object-fit: cover; }
+.player-cover.playing::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 40%, rgba(236, 72, 153, 0.3));
+    animation: pulseCover 2s infinite;
+}
+@keyframes pulseCover {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+}
+.player-info { flex: 1; min-width: 0; }
+.player-info h3 {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.player-info .player-artist {
+    color: var(--accent-dim);
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+.player-story {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    line-height: 1.5;
+    max-height: 70px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+.player-story::-webkit-scrollbar { width: 4px; }
+.player-story::-webkit-scrollbar-thumb {
+    background: var(--accent-glow);
+    border-radius: 2px;
+}
+.player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 25px;
+    background: var(--bg-light);
+}
+.player-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    color: var(--text);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.player-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    transform: scale(1.1);
+}
+.player-btn.play {
+    width: 65px;
+    height: 65px;
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+    border: none;
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+}
+.player-btn.play:hover {
+    box-shadow: 0 12px 35px rgba(236, 72, 153, 0.6);
+    transform: scale(1.1);
+}
+.player-progress {
+    width: 100%;
+    height: 5px;
+    background: var(--gray);
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: pointer;
+    margin-top: 15px;
+}
+.player-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, var(--accent), var(--accent-glow));
+    transition: width 0.1s linear;
+}
+.player-time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 8px;
+    font-family: 'Montserrat', sans-serif;
+}
+.playlist {
+    padding: 10px 0;
+    max-height: 280px;
+    overflow-y: auto;
+}
+.playlist::-webkit-scrollbar { width: 6px; }
+.playlist::-webkit-scrollbar-track { background: var(--bg-light); }
+.playlist::-webkit-scrollbar-thumb {
+    background: var(--accent-glow);
+    border-radius: 3px;
+}
+.playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 25px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+.playlist-item:hover { background: rgba(236, 72, 153, 0.05); }
+.playlist-item.active {
+    background: rgba(236, 72, 153, 0.08);
+    border-left-color: var(--accent);
+}
+.playlist-item .pl-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+.playlist-item.active .pl-icon {
+    background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+    border: none;
+    color: #fff;
+}
+.playlist-item .pl-info { flex: 1; min-width: 0; }
+.playlist-item .pl-title {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.playlist-item.active .pl-title { color: var(--accent-dim); }
+.playlist-item .pl-artist { color: var(--text-dim); font-size: 0.8rem; }
+
+/* МОДАЛЬНОЕ ОКНО */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 21, 32, 0.85);
+    z-index: 1000;
+    animation: fadeIn 0.3s;
+    backdrop-filter: blur(8px);
+}
+.modal.active { display: flex; align-items: center; justify-content: center; }
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    position: relative;
+    text-align: center;
+}
+.modal-image {
+    max-width: 100%;
+    max-height: 65vh;
+    border-radius: 15px;
+    box-shadow: 0 0 60px rgba(236, 72, 153, 0.4), 0 10px 40px rgba(0, 0, 0, 0.3);
+    border: 3px solid var(--accent-glow);
+}
+.modal-title {
+    color: #fdf2f8;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    margin-top: 20px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.modal-caption {
+    color: #fce7f3;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    margin-top: 10px;
+    font-size: 1.05rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.modal-close {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+.modal-close:hover {
+    background: rgba(236, 72, 153, 0.6);
+    transform: rotate(90deg);
+}
+
+/* ФИНАЛ */
+.final-section {
+    text-align: center;
+    padding: 100px 20px 60px;
+}
+.final-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 2rem;
+    color: var(--accent-dim);
+    margin-bottom: 20px;
+}
+.final-section p {
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto 15px;
+    font-size: 1rem;
+}
+.final-heart {
+    font-size: 3rem;
+    color: var(--accent);
+    margin-top: 30px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(0 4px 15px rgba(236, 72, 153, 0.4));
+}
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .nav { padding: 10px 15px; gap: 8px; }
+    .nav a { padding: 6px 10px; font-size: 0.8rem; }
+    .nav a span { display: none; }
+    .nav a i { font-size: 1rem; }
+    .section-title h2 { font-size: 1.9rem; }
+    .sky-container { height: 450px; }
+    .surprise-wrapper { padding: 30px 20px; }
+    .surprise-display { font-size: 1.15rem; min-height: 100px; }
+    .player-main { flex-direction: column; padding: 25px; text-align: center; }
+    .player-cover { width: 130px; height: 130px; }
+    .player-controls { gap: 12px; padding: 20px; }
+    .modal-close { top: 15px; right: 15px; width: 40px; height: 40px; font-size: 1.2rem; }
+    section { padding: 70px 0 50px; }
+    section.first-section { padding-top: 120px; }
+    .volleyball-wrapper { padding: 25px 20px; }
+    .volleyball-phrase { font-size: 1.1rem; }
+}
+
+@media (max-width: 480px) {
+    .nav {
+        padding: 8px 8px;
+        gap: 4px;
+    }
+    .nav a {
+        padding: 5px 8px;
+        font-size: 0.7rem;
+    }
+    .nav a i { font-size: 0.85rem; }
+
+    .section-title h2 { font-size: 1.5rem; }
+    .section-subtitle { font-size: 0.85rem; margin-bottom: 30px; }
+
+    .sky-container { height: 380px; }
+    .sky-hint { font-size: 0.75rem; padding: 6px 14px; bottom: 12px; }
+
+    .surprise-wrapper { padding: 25px 15px; }
+    .surprise-display { font-size: 1rem; min-height: 90px; padding: 12px; }
+    .surprise-btn { padding: 13px 30px; font-size: 0.9rem; }
+    .surprise-counter { font-size: 0.8rem; }
+
+    .volleyball-wrapper { padding: 20px 12px; }
+    .volleyball-field { height: 170px; }
+    .volleyball-ball { width: 32px; height: 32px; font-size: 0.85rem; }
+    .volleyball-phrase { font-size: 1rem; min-height: 80px; padding: 12px; }
+    .volleyball-serve-btn { padding: 13px 30px; font-size: 0.9rem; }
+    .volleyball-counter { font-size: 0.8rem; }
+
+    .player-main { padding: 20px 15px; gap: 20px; }
+    .player-cover { width: 110px; height: 110px; }
+    .player-info h3 { font-size: 1.2rem; }
+    .player-info .player-artist { font-size: 0.85rem; }
+    .player-story { font-size: 0.8rem; max-height: 55px; }
+    .player-controls { gap: 10px; padding: 15px; }
+    .player-btn { width: 42px; height: 42px; font-size: 0.95rem; }
+    .player-btn.play { width: 55px; height: 55px; font-size: 1.2rem; }
+    .playlist-item { padding: 12px 15px; gap: 10px; }
+    .playlist-item .pl-title { font-size: 0.85rem; }
+    .playlist-item .pl-artist { font-size: 0.75rem; }
+
+    .modal-close { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 1.1rem; }
+    .modal-title { font-size: 1.1rem; }
+    .modal-caption { font-size: 0.9rem; }
+
+    .final-section h2 { font-size: 1.5rem; }
+    .final-section p { font-size: 0.9rem; }
+    .final-heart { font-size: 2.5rem; }
+
+    section { padding: 60px 0 40px; }
+    section.first-section { padding-top: 100px; }
+    .container { padding: 0 14px; }
+}
+
+@media (max-width: 360px) {
+    .nav a { padding: 4px 6px; font-size: 0.65rem; }
+    .nav a i { font-size: 0.75rem; }
+
+    .section-title h2 { font-size: 1.3rem; }
+    .section-subtitle { font-size: 0.8rem; }
+
+    .sky-container { height: 320px; }
+
+    .surprise-display { font-size: 0.9rem; }
+    .volleyball-phrase { font-size: 0.9rem; }
+
+    .player-cover { width: 95px; height: 95px; }
+    .player-info h3 { font-size: 1.05rem; }
+
+    .final-section h2 { font-size: 1.3rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="petals-bg" id="petalsBg"></div>
+
+<nav class="nav">
+    <a href="#music" class="nav-link active"><i class="fas fa-music"></i><span>Наши треки</span></a>
+    <a href="#sky" class="nav-link"><i class="fas fa-star"></i><span>Карта воспоминаний</span></a>
+    <a href="#surprise" class="nav-link"><i class="fas fa-heart"></i><span>Факты о нас</span></a>
+    <a href="#volleyball" class="nav-link"><i class="fas fa-volleyball"></i><span>Волейбол</span></a>
+</nav>
+
+<div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div class="modal-content">
+        <img class="modal-image" id="modalImage" src="" alt="">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-caption" id="modalCaption"></p>
+    </div>
+</div>
+
+<section id="music" class="first-section">
+    <div class="container">
+        <div class="section-title"><h2>Наши треки</h2></div>
+        <p class="section-subtitle highlight">Включи песню и листай вниз</p>
+        
+        <div class="player-wrapper">
+            <div class="player-main">
+                <div class="player-cover" id="playerCover">
+                    <img src="./imgs/cover.jpg" alt="Обложка" id="playerCoverImg">
+                </div>
+                <div class="player-info">
+                    <h3 id="playerTitle">Выбери песню</h3>
+                    <p class="player-artist" id="playerArtist">из плейлиста ниже</p>
+                    <div class="player-story" id="playerStory">
+                    </div>
+                    <div class="player-progress" id="playerProgress">
+                        <div class="player-progress-bar" id="playerProgressBar"></div>
+                    </div>
+                    <div class="player-time">
+                        <span id="playerCurrentTime">0:00</span>
+                        <span id="playerDuration">0:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="player-controls">
+                <button class="player-btn" id="playerPrev"><i class="fas fa-backward"></i></button>
+                <button class="player-btn play" id="playerPlay"><i class="fas fa-play"></i></button>
+                <button class="player-btn" id="playerNext"><i class="fas fa-forward"></i></button>
+            </div>
+            
+            <div class="playlist" id="playlist"></div>
+            
+            <audio id="audioPlayer"></audio>
+        </div>
+    </div>
+</section>
+
+<section id="sky">
+    <div class="container">
+        <div class="section-title"><h2>Карта наших воспоминаний</h2></div>
+        <p class="section-subtitle">Каждая звезда это момент о нас или тебе, нажми на любую</p>
+        <div class="sky-container">
+            <canvas id="skyCanvas"></canvas>
+            <div class="sky-hint">Кликай по звёздам, чтобы открыть воспоминания</div>
+        </div>
+    </div>
+</section>
+
+<section id="surprise">
+    <div class="container">
+        <div class="section-title"><h2>Факты о нас</h2></div>
+        <p class="section-subtitle">Нажимай на кнопку и узнавай факты о нас</p>
+        
+        <div class="surprise-wrapper">
+            <div class="surprise-display" id="surpriseDisplay">
+                Нажми на кнопку, чтобы узнать первый факт 
+            </div>
+            <button class="surprise-btn" id="surpriseBtn">
+                <i class="fas fa-heart"></i> Узнать факт
+            </button>
+            <div class="surprise-counter">
+                Открыто: <span id="surpriseCounter">0</span> / <span id="surpriseTotal">8</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="volleyball">
+    <div class="container">
+        <div class="section-title"><h2>Ямагучи, давай очко</h2></div>
+        <p class="section-subtitle">Мы обе любим просто волейбол и аниме, так что вот тебе игрулька: подавай мяч через сетку и собирай приятные слова</p>
+        
+        <div class="volleyball-wrapper">
+            <div class="volleyball-field">
+                <div class="volleyball-net"></div>
+                <div class="volleyball-ball" id="volleyballBall">🏐</div>
+            </div>
+            
+            <div class="volleyball-phrase" id="volleyballPhrase">
+                Нажми "Подача", чтобы получить приятное слово
+            </div>
+            
+            <button class="volleyball-serve-btn" id="volleyballServeBtn">
+                <i class="fas fa-volleyball"></i> Подача
+            </button>
+            
+            <div class="volleyball-counter">
+                Подач: <span id="volleyballCounter">0</span> / <span id="volleyballTotal">10</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="final-section">
+    <h2>Спасибо, что ты есть в моей жизни</h2>
+    <p>Пусть каждая звезда, каждая песня и каждая подача напоминают тебе, как ты важна для моего сердца и жизни</p>
+    <div class="final-heart">❤</div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const petalsBg = document.getElementById('petalsBg');
+    
+    for (let i = 0; i < 14; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        const size = 8 + Math.random() * 10;
+        petal.style.width = size + 'px';
+        petal.style.height = size * 1.3 + 'px';
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.animationDuration = (8 + Math.random() * 8) + 's';
+        petal.style.animationDelay = (Math.random() * 10) + 's';
+        petalsBg.appendChild(petal);
+    }
+    
+    for (let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = Math.random() * 100 + '%';
+        sparkle.style.top = Math.random() * 100 + '%';
+        sparkle.style.animationDuration = (3 + Math.random() * 4) + 's';
+        sparkle.style.animationDelay = (Math.random() * 6) + 's';
+        petalsBg.appendChild(sparkle);
+    }
+
+    /* ============ 1. ЗВЁЗДНАЯ КАРТА ============ */
+    const memories = [
+        { x: 15, y: 25, title: "Пиздюшки", caption: "Еще с детства были кентафариками", img: "./imgs/photo_5206345934898404957_w.jpg" },
+        { x: 45, y: 20, title: "ЗКПД", caption: "ОЙ а как купались чудесно, МАЛЬКОВ С МУЖИКОМ ЛОВИЛИ ДА", img: "./imgs/photo_5213167773188565219_y.jpg" },
+        { x: 60, y: 45, title: "Рожи", caption: "Эт база", img: "./imgs/photo_5206345934898404998_w.jpg" },
+        { x: 75, y: 30, title: "Мой др", caption: "Щас бы меня эта тарзанка не выдержала ХАХАХАХ", img: "./imgs/photo_5206345934898404997_w.jpg" },
+        { x: 85, y: 65, title: "БЛЯ ХУДШЕЕ", caption: "Обманщица я плакала потом", img: "./imgs/photo_5206345934898404962_y.jpg" },
+        { x: 25, y: 75, title: "Снова выпускной", caption: "Тiтiнiк", img: "./imgs/photo_5206345934898404992_x.jpg" },
+        { x: 50, y: 80, title: "На технологии", caption: "ТЫ ТУТ ТАКАЯ СМЕШНАЯ СИЛ НЕТ", img: "./imgs/photo_5206345934898404993_w.jpg" },
+        { x: 68, y: 70, title: "Туалет шкилы", caption: "Вот обезьяна то, куда только не лазила", img: "./imgs/photo_5206345934898404961_w.jpg" },
+    ];
+
+    const canvas = document.getElementById('skyCanvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let bgStars = [];
+    let hoveredStar = null;
+    let particles = [];
+
+    let mouseClientX = -9999;
+    let mouseClientY = -9999;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseClientX = e.clientX;
+        mouseClientY = e.clientY;
+    });
+
+    function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = Math.max(1, Math.floor(rect.width));
+        const h = Math.max(1, Math.floor(rect.height));
+        if (w < 10 || h < 10) return;
+        if (canvas.width === w && canvas.height === h) return;
+        canvas.width = w;
+        canvas.height = h;
+        initStars();
+    }
+
+    function initStars() {
+        stars = memories.map((m, i) => ({
+            x: (m.x / 100) * canvas.width,
+            y: (m.y / 100) * canvas.height,
+            r: 3 + Math.random() * 2,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.02 + Math.random() * 0.03,
+            memory: m,
+            index: i
+        }));
+
+        bgStars = [];
+        for (let i = 0; i < 120; i++) {
+            bgStars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.2,
+                alpha: Math.random() * 0.5 + 0.1,
+                twinkle: Math.random() * Math.PI * 2
+            });
+        }
+    }
+
+    function updateHoveredStar() {
+        if (document.getElementById('modal').classList.contains('active')) {
+            hoveredStar = null;
+            return;
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        const inCanvas = mouseClientX >= rect.left && mouseClientX <= rect.right &&
+                         mouseClientY >= rect.top && mouseClientY <= rect.bottom;
+        if (!inCanvas) {
+            hoveredStar = null;
+            canvas.style.cursor = 'crosshair';
+            return;
+        }
+
+        const localX = mouseClientX - rect.left;
+        const localY = mouseClientY - rect.top;
+
+        hoveredStar = null;
+        for (const s of stars) {
+            if (Math.hypot(s.x - localX, s.y - localY) < 20) {
+                hoveredStar = s;
+                break;
+            }
+        }
+        canvas.style.cursor = hoveredStar ? 'pointer' : 'crosshair';
+    }
+
+    function drawSky() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        updateHoveredStar();
+
+        bgStars.forEach(s => {
+            s.twinkle += 0.02;
+            const alpha = s.alpha + Math.sin(s.twinkle) * 0.15;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(249, 220, 240, ${Math.max(0.05, alpha)})`;
+            ctx.fill();
+        });
+
+                ctx.strokeStyle = 'rgba(244, 114, 182, 0.25)';
+        ctx.lineWidth = 1;
+        const connected = new Set();
+        stars.forEach((s, i) => {
+            // Находим расстояния до всех остальных звёзд
+            const distances = stars
+                .map((other, j) => ({ j, d: Math.hypot(s.x - other.x, s.y - other.y) }))
+                .filter(item => item.j !== i)
+                .sort((a, b) => a.d - b.d);
+            
+            // Соединяем с 2 ближайшими, если ещё не соединены
+            distances.slice(0, 2).forEach(({ j, d }) => {
+                const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+                if (!connected.has(key) && d < 400) {
+                    connected.add(key);
+                    ctx.beginPath();
+                    ctx.moveTo(s.x, s.y);
+                    ctx.lineTo(stars[j].x, stars[j].y);
+                    ctx.stroke();
+                }
+            });
+        });
+        stars.forEach(s => {
+            s.phase += s.speed;
+            const pulse = Math.sin(s.phase) * 2;
+            const isHover = hoveredStar === s;
+            const radius = s.r + (isHover ? 6 : pulse * 0.5);
+
+            const gradient = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, radius * 4);
+            gradient.addColorStop(0, isHover ? 'rgba(249, 168, 212, 0.95)' : 'rgba(244, 114, 182, 0.7)');
+            gradient.addColorStop(0.4, 'rgba(244, 114, 182, 0.25)');
+            gradient.addColorStop(1, 'rgba(244, 114, 182, 0)');
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, radius * 4, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = isHover ? '#fdf2f8' : '#f9a8d4';
+            ctx.shadowColor = '#f472b6';
+            ctx.shadowBlur = isHover ? 25 : 12;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            if (isHover) {
+                ctx.font = '600 14px Montserrat, sans-serif';
+                ctx.fillStyle = '#fdf2f8';
+                ctx.textAlign = 'center';
+                ctx.shadowColor = '#000';
+                ctx.shadowBlur = 6;
+                ctx.fillText(s.memory.title, s.x, s.y - radius - 12);
+                ctx.shadowBlur = 0;
+            }
+        });
+
+        particles = particles.filter(p => p.life > 0);
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life -= 0.02;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(249, 168, 212, ${p.life})`;
+            ctx.fill();
+        });
+
+        requestAnimationFrame(drawSky);
+    }
+
+    canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const pos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        for (const s of stars) {
+            if (Math.hypot(s.x - pos.x, s.y - pos.y) < 20) {
+                for (let i = 0; i < 15; i++) {
+                    const angle = (Math.PI * 2 * i) / 15;
+                    particles.push({
+                        x: s.x, y: s.y,
+                        vx: Math.cos(angle) * (2 + Math.random() * 3),
+                        vy: Math.sin(angle) * (2 + Math.random() * 3),
+                        r: 3, life: 1
+                    });
+                }
+                openMemory(s.memory);
+                break;
+            }
+        }
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches[0];
+        const pos = { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+        for (const s of stars) {
+            if (Math.hypot(s.x - pos.x, s.y - pos.y) < 30) {
+                openMemory(s.memory);
+                break;
+            }
+        }
+    }, { passive: false });
+
+    const modal = document.getElementById('modal');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCaption = document.getElementById('modalCaption');
+
+    function openMemory(memory) {
+        modalImage.src = memory.img;
+        modalImage.onerror = () => {
+            modalImage.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="%232d1520"/><text x="300" y="200" fill="%23f9a8d4" font-family="sans-serif" font-size="24" text-anchor="middle">' + memory.title + '</text></svg>';
+        };
+        modalTitle.textContent = memory.title;
+        modalCaption.textContent = memory.caption;
+        modal.classList.add('active');
+    }
+
+    function closeModalAndReset() {
+        modal.classList.remove('active');
+        hoveredStar = null;
+    }
+
+    document.getElementById('modalClose').addEventListener('click', closeModalAndReset);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModalAndReset(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModalAndReset(); });
+
+    /* ============ 2. КНОПКА-СЮРПРИЗ ============ */
+    const surpriseFacts = [
+        "В 2022 году впервые спели дуэтом (там где я одна было в 21)",
+        "Прошло 1314 дней с той самой ночевки с вином, дай бог мне это когда нибудь забыть, но я даже четко день помню АХАХАХАХ",
+        "24 мая 2021 года засняли легу-видос Капитан Леви! Эрен? Скажите, пожалуйста, а где я буду спать?",
+        "4 июня 2023 года спели про МОЙ СНЕЖНЫЙ УДЕЕЕЕЕЕЕЕЕЕЛ",
+        "1 февраля 2022 много говорили о хэдах по волейболу (в том числе и тот самый где я дэд, вот дуры были)",
+        "14 июля 2024 года плакали под Дарованного"
+    ];
+
+    const surpriseDisplay = document.getElementById('surpriseDisplay');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const surpriseCounter = document.getElementById('surpriseCounter');
+    const surpriseTotal = document.getElementById('surpriseTotal');
+    const surpriseWrapper = document.querySelector('.surprise-wrapper');
+
+    let surpriseCount = 0;
+    const totalFacts = surpriseFacts.length;
+    surpriseTotal.textContent = totalFacts;
+
+    surpriseBtn.addEventListener('click', () => {
+        if (surpriseCount >= totalFacts) return;
+        
+        surpriseDisplay.classList.add('fade');
+        setTimeout(() => {
+            surpriseDisplay.textContent = surpriseFacts[surpriseCount];
+            surpriseDisplay.classList.remove('fade');
+            surpriseCount++;
+            surpriseCounter.textContent = surpriseCount;
+            
+            if (surpriseCount >= totalFacts) {
+                surpriseBtn.innerHTML = '🎁 Пасхалка!';
+                surpriseBtn.disabled = true;
+                
+                const pashalka = document.createElement('div');
+                pashalka.className = 'surprise-pashalka';
+                pashalka.style.display = 'block';
+                pashalka.innerHTML = `
+                    <p>Ты открыла все факты. А вот пасхалка</p>
+                    <img src="./imgs/photo_5206345934898404959_y.jpg" alt="Пасхалка" 
+                         onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22300%22 viewBox=%220 0 500 300%22><rect width=%22500%22 height=%22300%22 fill=%22%23fdf2f8%22/><text x=%22250%22 y=%22150%22 fill=%22%23be185d%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>Добавь фото пасхалки</text></svg>'">
+                `;
+                surpriseWrapper.appendChild(pashalka);
+            }
+        }, 300);
+    });
+
+    /* ============ 3. ПЛЕЕР ============ */
+    const songs = [
+        { title: "Wolf In Sheep's Clothing", artist: "Set It Off", src: "./music/Set It Off - Wolf In Sheep's Clothing (Feat. William Beckett).mp3", cover: "./imgs/photo_5213167773188565198_x.jpg", story: "Наша легендарная песня, которую мы поем каждый год" },
+        { title: "Ход Конем", artist: "Комбинация", src: "./music/Комбинация Ход Конем.mp3", cover: "./imgs/photo_5213167773188565199_x.jpg", story: "Эта песня совсем недавно можно сказать стала нашей, после того дня зависла у меня надолго" },
+        { title: "Poison", artist: "Angel Dast", src: "./music/Hazbin Hotel - Poison.mp3", cover: "./imgs/photo_5213167773188565201_m.jpg", story: "Ассоциируется исключительно с тобой" },
+    ];
+
+    const audio = document.getElementById('audioPlayer');
+    const playlist = document.getElementById('playlist');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerArtist = document.getElementById('playerArtist');
+    const playerStory = document.getElementById('playerStory');
+    const playerCoverImg = document.getElementById('playerCoverImg');
+    const playerCover = document.getElementById('playerCover');
+    const playerPlay = document.getElementById('playerPlay');
+    const playerPrev = document.getElementById('playerPrev');
+    const playerNext = document.getElementById('playerNext');
+    const playerProgressBar = document.getElementById('playerProgressBar');
+    const playerCurrentTime = document.getElementById('playerCurrentTime');
+    const playerDuration = document.getElementById('playerDuration');
+    let currentSong = 0;
+
+    function renderPlaylist() {
+        playlist.innerHTML = '';
+        songs.forEach((song, i) => {
+            const item = document.createElement('div');
+            item.className = 'playlist-item' + (i === currentSong ? ' active' : '');
+            item.innerHTML = `
+                <div class="pl-icon"><i class="fas ${i === currentSong && !audio.paused ? 'fa-volume-up' : 'fa-music'}"></i></div>
+                <div class="pl-info">
+                    <div class="pl-title">${song.title}</div>
+                    <div class="pl-artist">${song.artist}</div>
+                </div>`;
+            item.onclick = () => { loadSong(i); playSong(); };
+            playlist.appendChild(item);
+        });
+    }
+
+    function loadSong(index) {
+        currentSong = index;
+        const song = songs[index];
+        audio.src = song.src;
+        playerTitle.textContent = song.title;
+        playerArtist.textContent = song.artist;
+        playerStory.textContent = song.story;
+        playerCoverImg.src = song.cover;
+        playerCoverImg.onerror = () => {
+            playerCoverImg.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="%23fdf2f8"/><text x="100" y="115" fill="%23be185d" font-family="sans-serif" font-size="60" text-anchor="middle">♪</text></svg>';
+        };
+        renderPlaylist();
+    }
+
+    function playSong() { audio.play().catch(() => console.log('Не удалось воспроизвести')); }
+
+    playerPlay.onclick = () => { audio.paused ? playSong() : audio.pause(); };
+    playerPrev.onclick = () => { currentSong = (currentSong - 1 + songs.length) % songs.length; loadSong(currentSong); playSong(); };
+    playerNext.onclick = () => { currentSong = (currentSong + 1) % songs.length; loadSong(currentSong); playSong(); };
+
+    audio.addEventListener('play', () => {
+        playerPlay.innerHTML = '<i class="fas fa-pause"></i>';
+        playerCover.classList.add('playing');
+        renderPlaylist();
+    });
+    audio.addEventListener('pause', () => {
+        playerPlay.innerHTML = '<i class="fas fa-play"></i>';
+        playerCover.classList.remove('playing');
+        renderPlaylist();
+    });
+    audio.addEventListener('ended', () => playerNext.click());
+    audio.addEventListener('timeupdate', () => {
+        if (audio.duration) {
+            playerProgressBar.style.width = (audio.currentTime / audio.duration) * 100 + '%';
+            playerCurrentTime.textContent = formatTime(audio.currentTime);
+        }
+    });
+    audio.addEventListener('loadedmetadata', () => {
+        playerDuration.textContent = formatTime(audio.duration);
+    });
+
+    function formatTime(sec) {
+        if (isNaN(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    document.getElementById('playerProgress').onclick = (e) => {
+        if (!audio.duration) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+    };
+
+    loadSong(0);
+
+    /* ============ 4. ВОЛЕЙБОЛ С ФРАЗАМИ ============ */
+    const volleyPhrases = [
+        "С тобой даже самый хуевый день становится лучше",
+        "Ты очень сильный и стойкий человек. Восхищаюсь!!!",
+        "Спасибо, что ты всегда рядом и всегда поддержишь",
+        "Ты человек, с которым хочется идти по жизни",
+        "Ты делаешь этот мир чуть абалденнее одним своим существованием",
+        "С тобой можно молчать и это не будет неловко, ЧТО НЕ УДИВИТЕЛЬНО АХАХА",
+        "С тобой по настоящему можно быть собой",
+        "Спасибо за все те моменты, которые мы создали вместе",
+    ];
+
+    const volleyBall = document.getElementById('volleyballBall');
+    const volleyPhrase = document.getElementById('volleyballPhrase');
+    const volleyServeBtn = document.getElementById('volleyballServeBtn');
+    const volleyCounter = document.getElementById('volleyballCounter');
+    const volleyTotal = document.getElementById('volleyballTotal');
+
+    let serveCount = 0;
+    let isServing = false;
+    const maxServes = volleyPhrases.length;
+
+    const shuffledPhrases = [...volleyPhrases].sort(() => Math.random() - 0.5);
+    volleyTotal.textContent = maxServes;
+
+    volleyServeBtn.addEventListener('click', () => {
+        if (isServing || serveCount >= maxServes) return;
+        isServing = true;
+        volleyServeBtn.disabled = true;
+        
+        volleyBall.style.transition = 'all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1)';
+        volleyBall.style.left = '75%';
+        volleyBall.style.top = '30%';
+        
+        setTimeout(() => {
+            volleyPhrase.classList.add('fade');
+            setTimeout(() => {
+                volleyPhrase.textContent = shuffledPhrases[serveCount];
+                volleyPhrase.classList.remove('fade');
+                serveCount++;
+                volleyCounter.textContent = serveCount;
+            }, 300);
+            
+            setTimeout(() => {
+                volleyBall.style.transition = 'all 0.5s ease';
+                volleyBall.style.left = '20%';
+                volleyBall.style.top = '50%';
+                
+                setTimeout(() => {
+                    isServing = false;
+                    if (serveCount >= maxServes) {
+                        volleyServeBtn.innerHTML = 'Все подачи сделаны';
+                        volleyServeBtn.disabled = true;
+                    } else {
+                        volleyServeBtn.disabled = false;
+                    }
+                }, 500);
+            }, 400);
+        }, 800);
+    });
+
+    /* ============ 5. НАВИГАЦИЯ ============ */
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+            if (window.scrollY >= s.offsetTop - 120) current = s.id;
+        });
+        navLinks.forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+        });
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+
+    resizeCanvas();
+    drawSky();
+});
+</script>
+</body>
+</html>
